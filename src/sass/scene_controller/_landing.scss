@@ -1,0 +1,195 @@
+@use 'sass:map';
+@use '../abstracts/colors' as c;
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as mx;
+@use '../abstracts/typography' as t;
+@use '../background_scenes/index-background' as bg-landing;
+
+// Chrome at 1440x900 size constraints: 1440x765
+
+.card-console {
+  width: 486px;
+  height: 666px;
+  position: absolute;
+  border-width: 4px 4px 12px 4px;
+  border-style: solid;
+  border-color: map.get(map.get(c.$colors, darkmode), dark-bg);
+
+  background-color: map.get(map.get(c.$colors, lightmode), light-bg);
+  border-radius: map.get(v.$border-radius, round-4);
+  @include mx.centre;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+
+  /* https://cssgenerator.org/box-shadow-css-generator.html */
+  box-shadow: -1px 10px 5px 0px rgba(0,0,0,0.75);
+  -webkit-box-shadow: -1px 10px 5px 0px rgba(0,0,0,0.75);
+  -moz-box-shadow: -1px 10px 5px 0px rgba(0,0,0,0.75);
+
+  .screen-display {
+    width: 390px;
+    height: 418px;
+    background-color: map.get(map.get(c.$colors, darkmode), dark-bg);    
+    border-radius: map.get(v.$border-radius, round-2);
+    @include mx.typecombo(flex-center);
+  }
+  
+  .screen-content {
+    width: 294px;
+    height: 322px;
+    background-color: map.get(map.get(c.$colors, darkmode), dark-bg);
+  }
+  
+  /* Reference */
+  /* https://hype4.academy/tools/glassmorphism-generator */
+  .glass-card {
+    width: 294px;
+    height: 322px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 10px;
+    box-shadow: 
+      0 2px 12px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 2px 2px map.get(map.get(c.$colors, darkmode), bark-bg);
+    position: relative;
+    overflow: hidden;
+  
+      .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.8),
+        transparent
+      );
+    }
+  
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.8),
+        transparent,
+        rgba(255, 255, 255, 0.3)
+      );
+    }
+  }
+
+  .text-landing {
+    width: 100%;
+    height: auto;
+    padding: map.get(v.$padding, md); 
+    @include mx.centre;
+  }
+
+  p {
+    color: map.get(map.get(c.$colors, darkmode), dark-txt);
+  }
+  .text-landing-top {  
+    .first-text {
+      font-size: map.get(t.$font-sizes, article);
+      font-weight: map.get(t.$font-weight, semibold);
+      text-align: center;
+    }
+  }
+  .text-landing-bottom {
+    .second-text{
+      font-size: map.get(t.$font-sizes, normal);
+      font-weight: map.get(t.$font-weight, semibold);
+    }
+  }
+  
+  .button-group {
+    width: 100%;
+    height: 128px;
+    padding: map.get(v.$padding, xl);
+    @include mx.typecombo(flex-h-sa);
+
+    .circle-vent {
+      width: 52px;
+      height: 52px;
+      padding: map.get(v.$padding, vsm);
+      gap: 4px;
+
+      @include mx.typecombo(flex-wrap);
+
+      .circle {
+        width: 16px;
+        height: 16px;
+        border-radius: map.get(v.$border-radius, round-full);
+        background-color: map.get(map.get(c.$colors, external-design), main-text-extra);
+        @include mx.boxShadow(inset-y);
+      }
+    }
+
+    .base {
+      width: 128px;
+      height: 128px;
+      background-color: map.get(map.get(c.$colors, universal), primary-accent);
+      
+      border-radius: map.get(v.$border-radius, round-full);
+      position: relative;
+
+      @include mx.typecombo(flex-center);
+
+      .test {
+        @include mx.typecombo(flex-center)
+      }
+
+      .button {
+        width: 84px;
+        height: 84px;
+        transform: translateY(-16px);
+        background-color: map.get(map.get(c.$colors, universal), secondary-accent);
+        border-radius: map.get(v.$border-radius, round-full);
+        border: 1px solid map.get(map.get(c.$colors, external-design), hbg-extra);
+
+        box-shadow: 0px 10px 0px 0px map.get(map.get(c.$colors, external-design), bg-extra);
+        -webkit-box-shadow: 0px 10px 0px 0px map.get(map.get(c.$colors, external-design), bg-extra);
+        -moz-box-shadow: 0px 10px 0px 0px map.get(map.get(c.$colors, external-design), bg-extra);
+        position:absolute;
+
+        transition: map.get(v.$animation-speed, normal);
+
+        @include mx.typecombo(flex-center);
+
+        .icon-landing {
+          width: 24px;
+          height: 24px;
+          fill: map.get(map.get(c.$colors, external-design), hbg-extra);
+        }
+        
+        &:hover {
+          box-shadow: none;
+          transform: translateY(-2px);
+        }
+      }
+
+
+    }
+  }
+
+}
+
+
+
+
+
+
+
